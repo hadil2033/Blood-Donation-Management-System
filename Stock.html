@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Stock</title>
+    <style>
+     :root {
+      --primary: #E8314F;
+      --primary-light: #ffebee;
+      --secondary: #2d3748;
+      --gray: #6b7280;
+      --light-gray: #f3f4f6;
+      --white: #ffffff;
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--primary-light);
+      color: var(--secondary);
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 20px 0;
+      background-color: var(--white);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      z-index: 1000;
+      transition: var(--transition);
+    }
+
+    header.scrolled {
+      padding: 15px 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .header-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .logo img {
+      height: 50px;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 900px;
+      margin: auto;
+      margin-top: 120px; /* Added to fix content behind fixed header */
+      background-color: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+
+        h1 {
+            text-align: center;
+            color: #e6345a;
+            margin: 20px 0;
+        }
+
+        .stock-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stock-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .stock-card h3 {
+            margin: 10px 0;
+            font-size: 18px;
+        }
+
+        .stock-card .icon {
+            font-size: 40px;
+            color: #e6345a;
+        }
+
+        .stock-card .quantity {
+            font-size: 24px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .update-form {
+            margin: 30px auto;
+            max-width: 600px;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .update-form h2 {
+            text-align: center;
+            color: #e6345a;
+            margin-bottom: 20px;
+        }
+
+        .update-form select,
+        .update-form input,
+        .update-form button {
+            width: calc(100% - 20px);
+            padding: 10px;
+            margin: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        .update-form button {
+            background-color: #e6345a;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+        }
+
+        .update-form button:hover {
+            background-color: #e6345a;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Blood Stock</h1>
+<header id="header">
+    <div class="header-container">
+      <a href="#" class="logo">
+        <img src="logo.jpg" alt="Logo">
+        Wateen
+      </a>
+    </div>
+  </header>
+    <div class="stock-container">
+        <div class="stock-card" id="A+">
+            <div class="icon">🩸</div>
+            <h3>A+</h3>
+            <div class="quantity" id="quantity-A+">10</div>
+        </div>
+        <div class="stock-card" id="A-">
+            <div class="icon">🩸</div>
+            <h3>A-</h3>
+            <div class="quantity" id="quantity-A-">5</div>
+        </div>
+        <div class="stock-card" id="B+">
+            <div class="icon">🩸</div>
+            <h3>B+</h3>
+            <div class="quantity" id="quantity-B+">8</div>
+        </div>
+        <div class="stock-card" id="B-">
+            <div class="icon">🩸</div>
+            <h3>B-</h3>
+            <div class="quantity" id="quantity-B-">3</div>
+        </div>
+        <div class="stock-card" id="O+">
+            <div class="icon">🩸</div>
+            <h3>O+</h3>
+            <div class="quantity" id="quantity-O+">12</div>
+        </div>
+        <div class="stock-card" id="O-">
+            <div class="icon">🩸</div>
+            <h3>O-</h3>
+            <div class="quantity" id="quantity-O-">6</div>
+        </div>
+        <div class="stock-card" id="AB+">
+            <div class="icon">🩸</div>
+            <h3>AB+</h3>
+            <div class="quantity" id="quantity-AB+">4</div>
+        </div>
+        <div class="stock-card" id="AB-">
+            <div class="icon">🩸</div>
+            <h3>AB-</h3>
+            <div class="quantity" id="quantity-AB-">2</div>
+        </div>
+    </div>
+
+    <div class="update-form">
+        <h2>Update My Stock </h2>
+        <form onsubmit="updateStock(event)">
+            <select id="blood-group" required>
+                <option value="">Choose Blood Group</option>
+                <option value="A+">A+</option>
+                <option value="A-">A-</option>
+                <option value="B+">B+</option>
+                <option value="B-">B-</option>
+                <option value="O+">O+</option>
+                <option value="O-">O-</option>
+                <option value="AB+">AB+</option>
+                <option value="AB-">AB-</option>
+            </select>
+            <input type="number" id="unit" placeholder="Quantity (ml)" required>
+            <button type="submit">Update</button>
+        </form>
+    </div>
+
+    <script>
+        function updateStock(event) {
+            event.preventDefault();
+
+            const group = document.getElementById("blood-group").value;
+            const unit = parseInt(document.getElementById("unit").value);
+
+            if (group && !isNaN(unit)) {
+                const quantityElement = document.getElementById(`quantity-${group}`);
+                if (quantityElement) {
+                    const currentQuantity = parseInt(quantityElement.textContent);
+                    quantityElement.textContent = currentQuantity + unit;
+                    alert(`Le stock pour ${group} a été mis à jour avec succès.`);
+                } else {
+                    alert("Erreur : groupe sanguin introuvable !");
+                }
+            } else {
+                alert("Veuillez remplir correctement le formulaire.");
+            }
+        }
+            <script>
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+  </script>
+    </script>
+</body>
+</html>

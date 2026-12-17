@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Planned Events Details</title>
+  <style>
+     :root {
+      --primary: #E8314F;
+      --primary-light: #ffebee;
+      --secondary: #2d3748;
+      --gray: #6b7280;
+      --light-gray: #f3f4f6;
+      --white: #ffffff;
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--primary-light);
+      color: var(--secondary);
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 20px 0;
+      background-color: var(--white);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      z-index: 1000;
+      transition: var(--transition);
+    }
+
+    header.scrolled {
+      padding: 15px 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .header-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .logo img {
+      height: 50px;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 900px;
+      margin: auto;
+      margin-top: 120px; /* Added to fix content behind fixed header */
+      background-color: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+
+    h2 {
+      color: #e6345a;
+      margin-bottom: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th {
+      background-color: #e6345a;
+      color: white;
+      padding: 12px;
+      font-size: 14px;
+      text-transform: capitalize;
+    }
+
+    td {
+      background-color: #f0f0f0;
+      padding:  15px;
+      font-size: 14px;
+      text-align: center;
+    }
+
+    td strong {
+      color: #333;
+    }
+    .one{
+background-color: black;   
+color:white;
+padding:6px;
+ }
+
+    .empty-row {
+      height: 40px;
+      background-color: #ececec;
+    }
+  .button {
+  border: none;
+  color: white;
+  padding: 15px 32px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  margin: 4px 2px;
+  cursor: pointer;
+  border: 2px solid;
+  border-radius: 25px;
+}
+
+.button1 {background-color:rgb(24, 25, 25);} 
+.button2 {background-color: #e6345a;}/
+
+  </style>
+</head>
+<body>
+<header id="header">
+    <div class="header-container">
+      <a href="#" class="logo">
+        <img src="logo.jpg" alt="Logo">
+        Wateen
+      </a>
+    </div>
+  </header>
+  <div class="container">
+    <h2>Planned Events Details</h2>
+    <table>
+      <thead>
+        <tr>
+          <th> Event Name</th>
+          <th>Date</th>
+          <th>Heure</th>
+          <th>Location</th>
+          <th>Blood Group</th>
+          <th>Status</th>
+          <th>Actions</th>
+
+
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Red Cross Blood Drives</strong></td>
+          <td><strong>12/1/25</strong></td>
+          <td><strong>9:00 am</strong></td>
+          <td><strong>rinad hospital</strong></td>
+         <td><strong>AB+</strong></td>
+         <td><strong>approved</strong></td>
+          <td><strong class="one">10 units added to the stock</strong></td>
+
+
+        </tr>
+        <tr>
+          <td colspan="7" class="empty-row"></td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </div>
+    <script>
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+  </script>
+</body>
+</html>

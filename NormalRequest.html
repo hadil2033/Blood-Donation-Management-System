@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Normal Blood Request - Wateen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #E8314F;
+      --primary-light: #ffebee;
+      --secondary: #2d3748;
+      --gray: #6b7280;
+      --light-gray: #f3f4f6;
+      --white: #ffffff;
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--white);
+      color: var(--secondary);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header - Identique à la page d'accueil */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 20px 0;
+      background-color: var(--white);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      z-index: 1000;
+      transition: var(--transition);
+    }
+
+    header.scrolled {
+      padding: 15px 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .header-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .logo img {
+      height: 60px;
+      width: auto;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .nav-links a {
+      position: relative;
+      text-decoration: none;
+      color: var(--secondary);
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--primary);
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      transition: var(--transition);
+      border: none;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--white);
+      box-shadow: 0 4px 15px rgba(232, 49, 79, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(232, 49, 79, 0.4);
+    }
+
+    .btn-secondary {
+      background-color: var(--light-gray);
+      color: var(--secondary);
+    }
+
+    .btn-secondary:hover {
+      background-color: #e0e0e0;
+    }
+
+    /* Mobile Menu - Identique à la page d'accueil */
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--secondary);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* Request Section */
+    .request-section {
+      padding: 180px 0 100px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background-color: var(--primary-light);
+    }
+
+    .request-card {
+      background-color: var(--white);
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      padding: 40px;
+      width: 100%;
+      max-width: 500px;
+      animation: fadeIn 0.8s ease-out;
+    }
+
+    .request-title {
+      color: var(--primary);
+      font-size: 2rem;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 15px;
+      border: 2px solid var(--light-gray);
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: var(--transition);
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(232, 49, 79, 0.2);
+    }
+
+    .request-buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+      gap: 15px;
+    }
+
+    .error-message {
+      color: var(--primary);
+      font-size: 0.9rem;
+      margin-top: 5px;
+      display: none;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .header-container {
+        padding: 0 15px;
+      }
+      
+      .mobile-menu-btn {
+        display: block;
+        z-index: 1001;
+      }
+      
+      .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 80%;
+        max-width: 300px;
+        height: 100vh;
+        background-color: var(--white);
+        flex-direction: column;
+        justify-content: center;
+        gap: 30px;
+        box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+        transition: var(--transition);
+        z-index: 1000;
+      }
+      
+      .nav-links.active {
+        right: 0;
+      }
+      
+      .request-section {
+        padding: 150px 20px 80px;
+      }
+      
+      .request-card {
+        padding: 30px;
+      }
+      
+      .request-buttons {
+        flex-direction: column;
+      }
+      
+      .request-buttons .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header identique à la page d'accueil -->
+  <header id="header">
+    <div class="container header-container">
+      <a href="#" class="logo">
+        <img src="../Admin/logo.jpg" alt="Wateen Logo">
+        Wateen
+      </a>
+      
+      <button class="mobile-menu-btn" id="mobileMenuBtn">
+        <i class="fas fa-bars"></i>
+      </button>
+      
+      <nav class="nav-links" id="navLinks">
+        <a href="Home-User.html">Home</a>
+        <a href="Home-User.html#about">About</a>
+        <a href="Home-user.html#contact">Contact</a>
+        <a href="login-User.html">Login</a>
+        <a href="Sign-Up.html"class="btn btn-primary">Get Started</a>
+        <a href="../Admin/Login.html"class="btn btn-primary">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Request Section -->
+  <section class="request-section">
+    <div class="request-card">
+      <h1 class="request-title">Normal Blood Request</h1>
+      
+      <form id="bloodRequestForm">
+        <div class="form-group">
+          <label for="hospitalName">Hospital Name</label>
+          <input type="text" id="hospitalName" class="form-control" placeholder="Enter hospital name" required>
+          <div class="error-message" id="hospitalError"></div>
+        </div>
+        
+        <div class="form-group">
+          <label for="bloodType">Blood Type</label>
+          <select id="bloodType" class="form-control" required>
+            <option value="">Select blood type</option>
+            <option value="A+">A+</option>
+            <option value="A-">A-</option>
+            <option value="B+">B+</option>
+            <option value="B-">B-</option>
+            <option value="AB+">AB+</option>
+            <option value="AB-">AB-</option>
+            <option value="O+">O+</option>
+            <option value="O-">O-</option>
+          </select>
+          <div class="error-message" id="bloodTypeError"></div>
+        </div>
+        
+        <div class="form-group">
+          <label for="quantity">Quantity (in units)</label>
+          <input type="number" id="quantity" class="form-control" placeholder="Enter quantity" min="1" required>
+          <div class="error-message" id="quantityError"></div>
+        </div>
+        
+        <div class="form-group">
+          <label for="deadline">Final Deadline</label>
+          <input type="date" id="deadline" class="form-control" required>
+          <div class="error-message" id="deadlineError"></div>
+        </div>
+        
+        <div class="request-buttons">
+          <button type="submit" class="btn btn-primary">Submit Request</button>
+          <button type="button" id="cancelBtn" class="btn btn-secondary">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <script>
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const navLinks = document.getElementById('navLinks');
+    
+    mobileMenuBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+      mobileMenuBtn.innerHTML = navLinks.classList.contains('active') 
+        ? '<i class="fas fa-times"></i>' 
+        : '<i class="fas fa-bars"></i>';
+    });
+    
+    // Header scroll effect
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+
+    // Form validation
+    const form = document.getElementById('bloodRequestForm');
+    const cancelBtn = document.getElementById('cancelBtn');
+    
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      // Reset error messages
+      document.querySelectorAll('.error-message').forEach(el => {
+        el.style.display = 'none';
+      });
+      
+      // Validate form
+      let isValid = true;
+      const hospitalName = document.getElementById('hospitalName');
+      const bloodType = document.getElementById('bloodType');
+      const quantity = document.getElementById('quantity');
+      const deadline = document.getElementById('deadline');
+      
+      if (!hospitalName.value.trim()) {
+        document.getElementById('hospitalError').textContent = 'Hospital name is required';
+        document.getElementById('hospitalError').style.display = 'block';
+        isValid = false;
+      }
+      
+      if (!bloodType.value) {
+        document.getElementById('bloodTypeError').textContent = 'Blood type is required';
+        document.getElementById('bloodTypeError').style.display = 'block';
+        isValid = false;
+      }
+      
+      if (!quantity.value || quantity.value < 1) {
+        document.getElementById('quantityError').textContent = 'Valid quantity is required';
+        document.getElementById('quantityError').style.display = 'block';
+        isValid = false;
+      }
+      
+      if (!deadline.value) {
+        document.getElementById('deadlineError').textContent = 'Deadline is required';
+        document.getElementById('deadlineError').style.display = 'block';
+        isValid = false;
+      } else {
+        const today = new Date();
+        const deadlineDate = new Date(deadline.value);
+        
+        if (deadlineDate < today) {
+          document.getElementById('deadlineError').textContent = 'Deadline must be in the future';
+          document.getElementById('deadlineError').style.display = 'block';
+          isValid = false;
+        }
+      }
+      
+      if (isValid) {
+        // Form is valid - process submission
+        alert('Blood request submitted successfully!');
+        // form.reset();
+        // window.location.href = 'confirmation.html';
+      }
+    });
+    
+    cancelBtn.addEventListener('click', function() {
+      if (confirm('Are you sure you want to cancel this request?')) {
+        form.reset();
+        // window.location.href = 'dashboard.html';
+      }
+    });
+
+    // Initialize animations
+    const animateOnScroll = () => {
+      const elements = document.querySelectorAll('.request-card');
+      
+      elements.forEach(element => {
+        const elementPosition = element.getBoundingClientRect().top;
+        const screenPosition = window.innerHeight / 1.3;
+        
+        if (elementPosition < screenPosition) {
+          element.style.opacity = '1';
+          element.style.transform = 'translateY(0)';
+        }
+      });
+    };
+    
+    window.addEventListener('load', animateOnScroll);
+    window.addEventListener('scroll', animateOnScroll);
+  </script>
+</body>
+</html>

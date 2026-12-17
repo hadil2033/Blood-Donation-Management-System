@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Blood Donation Check</title>
+  <style>
+    :root {
+      --primary: #E8314F;
+      --primary-light: #ffebee;
+      --secondary: #2d3748;
+      --gray: #6b7280;
+      --light-gray: #f3f4f6;
+      --white: #ffffff;
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--white);
+      color: var(--secondary);
+      line-height: 1.6;
+      overflow-x: hidden;
+      background-color: var(--primary-light); /* Light red background */
+
+    }
+.form-container {
+  max-width: 500px; /* Adjust as needed */
+  width: 100%;
+  margin: 100px auto; /* Centers the form vertically and horizontally */
+  padding: 20px;
+  background-color: #f3f4f6; /* Optional: to give some contrast */
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  
+}
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      
+    }
+
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 10px 0; /* Reduced the padding for a smaller header */
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  transition: var(--transition);
+        background-color:white;
+
+}
+
+header.scrolled {
+  padding: 8px 0; /* Further reduced padding when scrolled */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+}
+
+
+    .header-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .logo img {
+      height: 60px;
+      width: auto;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .nav-links a {
+      position: relative;
+      text-decoration: none;
+      color: var(--secondary);
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--primary);
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      transition: var(--transition);
+      border: none;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--white);
+      box-shadow: 0 4px 15px rgba(232, 49, 79, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(232, 49, 79, 0.4);
+    }
+
+    /* Mobile Menu - Identique à la page d'accueil */
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--secondary);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+    h2 {
+      color: #E8314F;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+    label {
+      display: block;
+      margin: 0.5rem 0;
+    }
+    input[type="checkbox"] {
+      margin-right: 10px;
+    }
+    .hidden {
+      display: none;
+    }
+    .form-group {
+      margin-top: 1rem;
+    }
+    .btn {
+      background-color: #E8314F;
+      color: white;
+      padding: 0.3srem 1rem;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      margin-top: 1rem;
+      width: 100%;
+    }
+    .error {
+      color: red;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header identique à la page d'accueil -->
+  <header id="header">
+    <div class="container header-container">
+      <a href="#" class="logo">
+        <img src="../Admin/logo.jpg" alt="Wateen Logo">
+        Wateen
+      </a>
+      
+      <button class="mobile-menu-btn" id="mobileMenuBtn">
+        <i class="fas fa-bars"></i>
+      </button>
+      
+      <nav class="nav-links" id="navLinks">
+        <a href="Home-User.html">Home</a>
+        <a href="Home-User.html#about">About</a>
+        <a href="Home-user.html#contact">Contact</a>
+        <a href="login-User.html">Login</a>
+        <a href="Sign-Up.html"class="btn btn-primary">Get Started</a>
+        <a href="../Admin/Login.html"class="btn btn-primary">Admin</a>
+      </nav>
+    </div>
+  </header>
+  <div class="form-container">
+    <h2>🩸 Can You Donate Blood?</h2>
+    <p>Check the conditions below:</p>
+    <label><input type="checkbox" id="age"> You are between 18 and 65 years old.</label>
+    <label><input type="checkbox" id="weight"> You weigh at least 50kg.</label>
+    <label><input type="checkbox" id="illness"> You don’t have any major illnesses.</label>
+    <label><input type="checkbox" id="recent"> You haven’t donated blood in the last 3 months.</label>
+
+    <div class="form-group">
+      <p>🕽️ Have you donated blood in the past?</p>
+      <label><input type="radio" name="donated" value="yes"> Yes</label>
+      <label><input type="radio" name="donated" value="no"> No</label>
+    </div>
+
+    <div class="form-group hidden" id="datePickerGroup">
+      <label for="lastDonation">🗕️ When was your last donation?</label>
+      <input type="date" id="lastDonation">
+    </div>
+
+    <div class="error" id="error"></div>
+
+    <a href="DonateBlood.html" class="btn" onclick="validateEligibility()">Check Eligibility</a>
+  </div>
+
+  <script>
+    const radioButtons = document.getElementsByName("donated");
+    const datePickerGroup = document.getElementById("datePickerGroup");
+    const error = document.getElementById("error");
+
+    radioButtons.forEach(rb => {
+      rb.addEventListener("change", () => {
+        if (rb.value === "yes") {
+          datePickerGroup.classList.remove("hidden");
+        } else {
+          datePickerGroup.classList.add("hidden");
+        }
+      });
+    });
+
+    function validateEligibility() {
+      const age = document.getElementById("age").checked;
+      const weight = document.getElementById("weight").checked;
+      const illness = document.getElementById("illness").checked;
+      const recent = document.getElementById("recent").checked;
+      const donated = Array.from(radioButtons).find(rb => rb.checked)?.value;
+
+      error.textContent = "";
+
+      if (!(age && weight && illness && recent)) {
+        error.textContent = "❌ Please check all eligibility conditions.";
+        return;
+      }
+
+      if (donated === "yes") {
+        const lastDonationDate = document.getElementById("lastDonation").value;
+        if (!lastDonationDate) {
+          error.textContent = "Please select your last donation date.";
+          return;
+        }
+
+        const lastDate = new Date(lastDonationDate);
+        const today = new Date();
+        const diffTime = today - lastDate;
+        const diffDays = diffTime / (1000 * 60 * 60 * 24);
+
+        if (diffDays < 90) {
+          error.textContent = `⚠️ You need to wait ${Math.ceil(90 - diffDays)} more day(s) to donate.`;
+          return;
+        }
+      }
+
+      alert("✨ Congratulations! You are eligible to donate blood.");
+    }
+
+    // Mobile Menu Toggle - Identique à la page d'accueil
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const navLinks = document.getElementById('navLinks');
+    
+    mobileMenuBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+      mobileMenuBtn.innerHTML = navLinks.classList.contains('active') 
+        ? '<i class="fas fa-times"></i>' 
+        : '<i class="fas fa-bars"></i>';
+    });
+    
+    // Header scroll effect - Identique à la page d'accueil
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+  </script>
+</body>
+</html>

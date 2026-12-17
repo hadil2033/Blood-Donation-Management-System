@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prepare New Event</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+    <style>
+     :root {
+      --primary: #E8314F;
+      --primary-light: #ffebee;
+      --secondary: #2d3748;
+      --gray: #6b7280;
+      --light-gray: #f3f4f6;
+      --white: #ffffff;
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--primary-light);
+      color: var(--secondary);
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 20px 0;
+      background-color: var(--white);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      z-index: 1000;
+      transition: var(--transition);
+    }
+
+    header.scrolled {
+      padding: 15px 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .header-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .logo img {
+      height: 50px;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 900px;
+      margin: auto;
+      margin-top: 120px; /* Added to fix content behind fixed header */
+      background-color: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+
+        h1 {
+            font-family: 'Georgia', serif; /* Changer la police à Georgia (ou toute autre police) */
+            font-size: 32px; /* Augmenter la taille de la police */
+            font-weight: bold; /* Mettre le titre en gras */
+            color: #e6345a; /* Rouge pour le titre */
+            text-align: center;
+            text-transform: uppercase; /* Mettre le texte en majuscules */
+            letter-spacing: 2px; /* Ajouter un espacement entre les lettres */
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1); /* Ombre légère */
+            margin-bottom: 20px;
+        }
+
+        form label {
+            display: block;
+            margin: 10px 0 5px;
+            font-size: 14px;
+            color: #333;
+        }
+
+        form input[type="text"],
+        form input[type="date"],
+        form input[type="time"] {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        form input[type="text"]:focus,
+        form input[type="date"]:focus,
+        form input[type="time"]:focus {
+            border-color: #e6345a; /* Bordure rouge au focus */
+            box-shadow: 0 0 8px rgba(255, 75, 75, 0.5);
+            outline: none;
+        }
+
+        .type {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .type input {
+            margin-right: 5px;
+        }
+
+        #group-section {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        #group-section.visible {
+            display: block;
+            opacity: 1;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+        }
+
+        .buttons button {
+            width: 45%;
+            padding: 12px;
+            font-size: 14px;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            background-color: #e6345a; /* Boutons rouges */
+        }
+
+        .buttons .cancel {
+            background-color: #aaa;
+        }
+
+        .buttons button:hover {
+            transform: translateY(-3px);
+        }
+
+        .buttons .submit:hover {
+            background-color:#e6345a;
+        }
+
+        .buttons .cancel:hover {
+            background-color: #888;
+        }
+
+        footer {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 12px;
+            color: #555;
+        }
+
+        footer a {
+            color: #e6345a;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Style for the map */
+        #map {
+            height: 300px;
+            margin-bottom: 15px;
+        }
+    </style>
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    <script>
+        function toggleFields() {
+            const urgentRadio = document.querySelector('input[name="type"][value="urgent"]');
+            const groupSection = document.getElementById('group-section');
+
+            if (urgentRadio.checked) {
+                groupSection.classList.add('visible');
+            } else {
+                groupSection.classList.remove('visible');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const typeRadios = document.querySelectorAll('input[name="type"]');
+            typeRadios.forEach(radio => {
+                radio.addEventListener('change', toggleFields);
+            });
+            toggleFields();
+        });
+
+        // Initialize the map
+        function initMap() {
+    const map = L.map('map').setView([36.4657, 7.4286], 10); // Centered on Guelma
+
+    // Add OpenStreetMap tile layer
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }).addTo(map);
+
+    // Load GeoJSON and filter only Guelma
+    fetch('path/to/algeria_wilayas.geojson') // Replace with your actual file path
+        .then(response => response.json())
+        .then(data => {
+            // Filter features to keep only Guelma
+            const guelmaFeature = {
+                ...data,
+                features: data.features.filter(f =>
+                    f.properties.name === "Guelma" || f.properties.NOM === "Guelma"
+                )
+            };
+
+            // Add Guelma polygon to the map
+            L.geoJSON(guelmaFeature, {
+                style: {
+                    color: "#ff4b4b",
+                    weight: 2,
+                    fillColor: "#ffb3b3",
+                    fillOpacity: 0.4
+                }
+            }).addTo(map);
+        });
+
+    // Add marker on click
+    map.on('click', function (e) {
+        const lat = e.latlng.lat;
+        const lng = e.latlng.lng;
+        document.getElementById('location').value = `Lat: ${lat}, Lng: ${lng}`;
+    });
+}
+
+        window.onload = initMap;  // Initialize map when the page is loaded
+            <script>
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+  </script>
+    </script>
+</head>
+<body>
+<header id="header">
+    <div class="header-container">
+      <a href="#" class="logo">
+        <img src="logo.jpg" alt="Logo">
+        Wateen
+      </a>
+    </div>
+  </header>
+    <div class="container">
+        <h1>Prepare New Event</h1>
+        <form>
+            <label for="name">Name :</label>
+            <input type="text" id="name" name="name" placeholder="Enter the name">
+
+            <label for="date">Date :</label>
+            <input type="date" id="date" name="date">
+
+            <label for="time">Hour :</label>
+            <input type="time" id="time" name="time">
+
+            <label for="location">Location :</label>
+            <input type="text" id="location" name="location" placeholder="Enter location">
+
+            <div id="map"></div> <!-- The map will be displayed here -->
+
+            <div class="type">
+                <label><input type="radio" name="type" value="planifie"> Planned</label>
+                <label><input type="radio" name="type" value="urgent"> Urgent</label>
+            </div>
+
+            <div id="group-section">
+                <label for="group">Blood Group :</label>
+                <input type="text" id="group" name="group" placeholder="Entrez le groupage">
+
+                <label for="quantity">Quantity :</label>
+                <input type="text" id="quantity" name="quantity" placeholder="Entrez la quantité">
+            </div>
+
+            <div class="buttons">
+                <button type="submit" class="submit">Send</button>
+                <button type="button" class="cancel">Cancel</button>
+            </div>
+        </form>
+        <footer>
+            Made with ❤️ par <a href="#">our Group</a>
+        </footer>
+    </div>
+</body>
+</html>
+
+

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Wateen Dashboard</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+
+    .header {
+      background-color: #e6345a;
+      color: white;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: bold;
+    }
+
+    .container {
+      display: flex;
+      flex: 1;
+    }
+
+.sidebar a {
+  text-decoration: none;
+  color: black;
+  display: flex;
+  align-items: center;
+  font-weight: bold;
+}
+
+.sidebar li:hover a {
+  color: black;
+}
+
+
+    .sidebar li {
+      display: flex;
+      align-items: center;
+      padding: 12px 10px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .sidebar li:hover {
+      background-color: #c8c8c8;
+      border-radius: 5px;
+    }
+
+    .sidebar li i {
+      margin-right: 10px;
+      font-size: 18px;
+    }
+
+    .content {
+      flex: 1;
+      background-color: white;
+      padding: 20px;
+    }
+   
+  </style>
+
+  <!-- Inclure une bibliothèque d'icônes (Font Awesome CDN) -->
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
+/>
+</head>
+<body>
+
+<div class="header">
+
+    <span style="font-weight: bold;">Wateen.</span>
+      <div class="button">
+        <a href="../User/Home-User.html" class="fas fa-sign-out-alt"></a> Log out
+      </div>
+  </div>
+
+
+
+  <div class="container">
+    <div class="sidebar">
+<ul>
+  <li><a href="#"><i class="fas fa-home"></i> Dashboard</a></li>
+  <li><a href="Donors-Details.html"><i class="fas fa-user"></i> Donors</a></li>
+  <li><a href="Hospitals-Details.html"><i class="fas fa-user-circle"></i> Hospitals</a></li>
+  <li><a href="PlannedDonations.html"><i class="fas fa-hands-helping"></i> Planned Donations</a></li>
+  <li><a href="UrgentDonations.html"><i class="fas fa-hands-helping"></i> Urgent Donations</a></li>
+  <li><a href="Normal-Requests.html"><i class="fas fa-sync-alt"></i> Normal Requests</a></li>
+  <li><a href="Urgent-Request.html"><i class="fas fa-sync-alt"></i> Urgent Requests</a></li>
+  <li><a href="Stock.html"><i class="fas fa-box"></i> Blood Stock</a></li>
+  <li><a href="History.html"><i class="fas fa-history"></i> History</a></li>
+  <li><a href="PlannedEventsDetails.html"><i class="fas fa-calendar-alt"></i> Planned Events</a></li>
+  <li><a href="UrgentEvents.html"><i class="fas fa-calendar-alt"></i> Urgent Events</a></li>
+  <li><a href="Notifications.html"><i class="fas fa-calendar-alt"></i> Notifications</a></li>
+</ul>
+
+    </div>
+
+    <div class="content">
+      <!-- Contenu de la page ici -->
+    </div>
+  </div>
+
+</body>
+</html>
